@@ -1,0 +1,239 @@
+{
+  "SubSurface": {
+    "Enabled": true,
+    "Strength": 1.4,
+    "SpotPower": 2.6,
+    "ConeMin": 0.18,
+    "ConeMinGrass": 0.35,
+    "SpotPowerGrass": 1.2,
+    "BloomScale": 1.72
+  },
+  "WorldFog": {
+    "Enabled": false,
+    "Density": 0.43,
+    "FadeStart": 25.0,
+    "FadeEnd": 610.0,
+    "Saturation": 1.2,
+    "SunScatter": 0.4
+  },
+  "LensFlare": {
+    "Enabled": true,
+    "Brightness": 0.3,
+    "StreakBrightness": 0.6,
+    "PointBrightness": 1.2,
+    "StreakLength": 0.3,
+    "TintCenter": {
+      "X": 1.0,
+      "Y": 0.7,
+      "Z": 0.35
+    },
+    "TintMid": {
+      "X": 0.3,
+      "Y": 0.85,
+      "Z": 0.4
+    },
+    "TintEdge": {
+      "X": 0.2,
+      "Y": 0.5,
+      "Z": 0.95
+    },
+    "ColorMid1": 0.4,
+    "ColorMid2": 0.75
+  },
+  "VolumetricFog": {
+    "Enabled": true,
+    "StandardFogEnabled": true,
+    "StandardColoredGlass": true,
+    "Brightness": 1.28,
+    "Density": 0.0275,
+    "NoonDensity": 0.0067,
+    "EveningDensity": 0.0176,
+    "MaxFogDepth": 10.0,
+    "OpenLandFog": 0.1,
+    "NoiseEnabled": true,
+    "NoiseStrength": 0.2,
+    "NoiseDensity": 0.01,
+    "NoiseSize": 2.75,
+    "NoiseSunStretch": 2.0,
+    "NoiseRadius": 24.0,
+    "NoiseHeight": 5.0,
+    "NoiseStepCount": 8,
+    "DebugLandMap": false,
+    "RoomsEnabled": true,
+    "RoomColoredGlass": true,
+    "ColoredGlassSaturation": 8.0,
+    "RoomDensity": 0.0256,
+    "RoomNoonDensity": 0.0256,
+    "RoomEveningDensity": 0.0256,
+    "RoomBrightness": 1.0,
+    "RoomStepCount": 16,
+    "DebugRoomMask": false,
+    "ForwardScattering": 0.0,
+    "FogStart": 0.0,
+    "StepCount": 24,
+    "StormTintStrength": 1.0,
+    "Smoothing": 2.56
+  },
+  "Specular": {
+    "Enabled": true,
+    "Strength": 0.61,
+    "LampStrength": 1.47,
+    "BloomScale": 2.83,
+    "PrioritizeFactoryMaps": false
+  },
+  "Water": {
+    "Enabled": true,
+    "Strength": 1.7,
+    "Steps": 32,
+    "Downsample": 1,
+    "Distortion": 0.3,
+    "LandSaturation": 2.0,
+    "Grain": 0.0,
+    "Blur": 0.6,
+    "Taa": false,
+    "Cubemap": {
+      "Enabled": true,
+      "Resolution": 160,
+      "Strength": 1.0,
+      "MinDistance": 26.0,
+      "UpdateRate": 0.15
+    },
+    "Debug": false
+  },
+  "WaterRipples": {
+    "Enabled": true,
+    "Intensity": 3.0,
+    "BoatIntensity": 1.6,
+    "RaftIntensity": 1.0,
+    "Mode": "Both",
+    "FishIntensity": 2.3
+  },
+  "Bloom": {
+    "Enabled": true,
+    "Threshold": 0.0,
+    "Intensity": 0.9,
+    "Radius": 0.0
+  },
+  "Gtao": {
+    "Enabled": true,
+    "Intensity": 2.0,
+    "Radius": 4.0,
+    "Power": 2.73,
+    "FoliageBaseDamp": 0.21,
+    "FoliageIntensity": 0.89,
+    "Slices": 4,
+    "Steps": 8
+  },
+  "GodRays": {
+    "Enabled": true,
+    "Exposure": 0.28,
+    "LightSize": 1.0,
+    "Radius": 0.14,
+    "SkyGlow": 0.31,
+    "BlueTint": 0.46,
+    "Samples": 32,
+    "Blur": 0.67
+  },
+  "ColorGrading": {
+    "Enabled": false
+  },
+  "MechShadows": {
+    "Enabled": true
+  },
+  "Deferred": {
+    "Enabled": true,
+    "Debug": false,
+    "DebugBakedBlockLight": false,
+    "DebugRelightFloor": false
+  },
+  "BlockLight": {
+    "Enabled": false,
+    "ShadowBrightness": 0.57,
+    "AmbientFloor": 0.56,
+    "RangeBlocks": 96,
+    "DebugBakeLog": false
+  },
+  "Overexposure": {
+    "Enabled": true,
+    "Strength": 1.5,
+    "Warmth": 1.0,
+    "Glare": 0.5
+  },
+  "DynamicShadows": {
+    "Enabled": true,
+    "HandheldLightShadows": true,
+    "HandheldLightCount": 32,
+    "PlacedLightShadows": true,
+    "GrassShadows": true,
+    "AnimatedShadows": true,
+    "PlayerShadows": true,
+    "EntityShadows": true,
+    "ItemShadows": true,
+    "RadiusBlocks": 382,
+    "Resolution": 1024,
+    "MaxPlacedLights": 384,
+    "EntityShadowCount": 32,
+    "CustomCaveShadowStrength": true,
+    "CaveStrength": 0.4,
+    "CavePlacedStrength": 0.7,
+    "TransparentReceivers": false,
+    "RefreshBudget": 16,
+    "WorldChangeRedrawsPerFrame": 2,
+    "DistantWorldChangeInterval": 1.0,
+    "FarFreshCubesPerFrame": 2,
+    "FluidRadius": 6,
+    "FluidViewDistance": 12,
+    "ShadowSoftness": 2.5,
+    "AnimatedShadowInterval": 2,
+    "PlayerFullRateRadius": 24,
+    "EntityShadowRate": 60.0,
+    "NearTierDistance": 64,
+    "MidTierDistance": 256,
+    "NearTierLights": 32,
+    "MidTierLights": 112,
+    "TierFadeSeconds": 0.2,
+    "HeightOffset": 1.2,
+    "HandSideOffset": 0.15,
+    "Strength": 0.75,
+    "PlacedStrength": 1.0,
+    "CaveFadeSeconds": 1.0,
+    "EntityLightCount": 24,
+    "DroppedItemShadowCount": 8,
+    "Debug": false,
+    "DebugUnshadowedLight": false,
+    "DebugProfileLog": false
+  },
+  "SunShadows": {
+    "Enabled": true,
+    "DetailShadows": true,
+    "DistantShadows": true,
+    "DetailDistanceLevel": 0,
+    "MidDistanceLevel": 0,
+    "NearRange": 16,
+    "FarRange": 128,
+    "DistantBuildBudgetMs": 1.0,
+    "CullToView": true,
+    "NearSunwardDepth": 100,
+    "FarSunwardDepth": 16,
+    "CasterReach": 160,
+    "HighPrecisionDepth": false,
+    "DepthOnlySolids": true,
+    "SortFrontToBack": true,
+    "Softness": 0.0,
+    "ColoredGlass": false,
+    "ColoredGlassStrength": 1.0,
+    "ColoredGlassSaturation": 10.0,
+    "DebugColoredGlass": false,
+    "DebugColoredGlassProfile": false
+  },
+  "ShadowColor": {
+    "Enabled": true,
+    "Strength": 1.35,
+    "Debug": false
+  },
+  "CloudShadows": {
+    "Enabled": true,
+    "Strength": 0.55,
+    "Debug": false
+  }
+}

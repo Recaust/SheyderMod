@@ -1,0 +1,24 @@
+@@target chunkopaque.fsh
+@@priority 20
+@@atomic
+
+@@patch mirror_clip_uniforms_patch
+op: insert_after
+match: literal
+@@pattern
+uniform float horizonFog;
+@@content
+uniform vec3 rmMirrorClipN;
+uniform vec3 rmMirrorClipP;
+uniform float rmMirrorClipPull;
+uniform float rmMirrorClipEnable;
+@@end
+
+@@patch mirror_clip_discard_patch
+op: insert_before
+match: regex
+@@pattern
+vec4 texColor\s*=\s*mappedTex\s*\*\s*rgba;
+@@content
+if (rmMirrorClipEnable > 0.5 && dot(rmMirrorClipN, worldPos.xyz - rmMirrorClipP) + rmMirrorClipPull < 0.0) discard;
+@@end

@@ -1,0 +1,15 @@
+// SheyderMod: shared fullscreen-triangle vertex stage. A single covering triangle is
+// built from gl_VertexID (no vertex buffer) and its full-screen UV is forwarded as
+// texcoord. Included by every post-process pass via `#include fullscreentri.vsh`; it
+// carries no `#version` line -- the including stub provides it (two #version directives
+// would be a GLSL error).
+
+out vec2 texcoord;
+
+void main(void)
+{
+    float x = -1.0 + float((gl_VertexID & 1) << 2);
+    float y = -1.0 + float((gl_VertexID & 2) << 1);
+    gl_Position = vec4(x, y, 0.0, 1.0);
+    texcoord = vec2((x + 1.0) * 0.5, (y + 1.0) * 0.5);
+}

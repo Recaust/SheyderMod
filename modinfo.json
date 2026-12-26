@@ -1,0 +1,16 @@
+{
+    "$schema": "https://moddbcdn.vintagestory.at/schema/modinfo.latest.json",
+    "type": "Code",
+    "modid": "sheydermod",
+    "name": "SheyderMod",
+    "authors": [
+        "Shey"
+    ],
+    "description": "Simple Shader Mod",
+    "version": "2.1.1",
+    "side": "Client",
+    "requiredOnClient": false,
+    "dependencies": {
+        "game": "1.22.0"
+    }
+}
