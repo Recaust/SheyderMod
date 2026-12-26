@@ -196,5 +196,5 @@ void main(void)
 #else
 	float intensity = 0.45;
 #endif
-	nb = max(max(intensity, 0.5 + 0.5 * dot(normal, lightPosition)), normal.y * 0.95);
+	nb = isUnshadedNormal(renderFlags) ? 1.0 : max(max(intensity, 0.5 + 0.5 * dot(normal, lightPosition)), normal.y * 0.95);
 }

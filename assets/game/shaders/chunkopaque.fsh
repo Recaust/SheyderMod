@@ -94,7 +94,7 @@ float sm_fillGlowR()
 
 // SheyderMod: deferred G-buffer fill (blend-safe channel packing), shared by the runtime
 // branch and the performance-mode variant of main().
-void sm_deferredFill(vec4 texColor, vec3 vtxLight)
+void sm_deferredFill(vec4 texColor, vec3 vtxLight, vec3 ssaoNormal)
 {
     float bb  = 0.0;
     // gnormal is a vertex OUTPUT only under SSAOLEVEL>0 (chunkopaque.vsh). Reading it here
@@ -125,7 +125,7 @@ void sm_deferredFill(vec4 texColor, vec3 vtxLight)
     // gColor has only a handful of levels at night. The relight gets raw = gColor / light back for
     // SubSurface. .w keeps the vertex-interpolated fog packing.
     outGPosition = vec4(vtxLight, fogAmount * 2 + glowLevel);
-    outGNormal = vec4(gnormal.xyz, gnw);
+    outGNormal = vec4(ssaoNormal, gnw);
 #endif
     outGlow = vec4(sm_fillGlowR(), -(2.0 + specD), bb, min(1.0, fogAmount + texColor.a));
 }
@@ -137,7 +137,7 @@ void sm_deferredFill(vec4 texColor, vec3 vtxLight)
 // vertex light). No sun shadow: this variant compiles the vertex shadow coords out, so the surface is shaded
 // as unshadowed (b = 1), and the PCF stays out of the terrain pass. No haxyFade sky fade either (the deferred
 // terrain has none). Guarded like the fill: gnormal exists only under SSAOLEVEL > 0.
-void sm_shadeOutsideGBuffer(vec4 texColor)
+void sm_shadeOutsideGBuffer(vec4 texColor, vec3 ssaoNormal)
 {
     float murkiness = getUnderwaterMurkiness();
 
@@ -156,13 +156,22 @@ void sm_shadeOutsideGBuffer(vec4 texColor)
 #endif
 
     outGPosition = vec4(camPos.xyz, fogAmount * 2 + glowLevel + murkiness);
-    outGNormal = gnormal;
+    outGNormal = vec4(ssaoNormal, gnormal.w);
     outGlow = vec4(glowLevel + glow, 0.0, clamp(ox_glare, 0.0, 1.0), min(1, fogAmount + outColor.a));
 }
 #endif
 
 void main()
 {
+#if SSAOLEVEL > 0
+    vec3 ssaoNormal = gnormal.xyz;
+    if (isUnshadedNormal(renderFlags)) {
+        // The unshaded flag acts like an upward normal even on vertical faces
+        // Reconstruct the camera-facing geometric normal for SSAO before alpha discard
+        ssaoNormal = normalize(cross(dFdx(camPos.xyz), dFdy(camPos.xyz)));
+    }
+#endif
+
     // Keep mappedTex separate: smooth per-pixel texture color WITHOUT vertex-rgba.
     // Used as the backlight base so quad triangulation seams don't bleed through.
     vec4 mappedTex = getColorMapped(terrainTexLinear, texture(terrainTex, uv));
@@ -193,7 +202,7 @@ void main()
         // position the relight would otherwise reconstruct; glow.a = 1 keeps the pixel fully opaque.
         outGlow  = vec4(glowLevel, 0.0, 0.0, 1.0);
 #if SSAOLEVEL > 0
-        outGNormal   = gnormal;
+        outGNormal   = vec4(ssaoNormal, gnormal.w);
         outGPosition = vec4(camPos.xyz, fogAmount * 2 + glowLevel);
 #endif
         return;
@@ -211,8 +220,8 @@ void main()
     // trade for the leaner shader. The reflective shine is kept (sm_fillGlowR). Draws outside the
     // G-buffer (the AfterOIT lily pads) are shaded forward instead -- a uniform branch, see sm_outsideGBuffer.
 #if SHEYDER_DEFERRED > 0 && SSAOLEVEL > 0 && NORMALVIEW == 0
-    if (sm_outsideGBuffer > 0) sm_shadeOutsideGBuffer(texColor);
-    else                       sm_deferredFill(texColor, rgba.rgb);
+    if (sm_outsideGBuffer > 0) sm_shadeOutsideGBuffer(texColor, ssaoNormal);
+    else                       sm_deferredFill(texColor, rgba.rgb, ssaoNormal);
 #else
     // <<< SheyderMod
 
@@ -270,7 +279,7 @@ void main()
 
 #if SSAOLEVEL > 0
     outGPosition = vec4(camPos.xyz, fogAmount * 2 + glowLevel + murkiness);
-    outGNormal = gnormal;
+    outGNormal = vec4(ssaoNormal, gnormal.w);
 #endif
 
 #if NORMALVIEW > 0

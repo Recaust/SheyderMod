@@ -10,6 +10,7 @@ uniform sampler2D glowParts;  // The second color buffer (outGlow var)
 uniform sampler2D bloomParts; // The blurred find bright texture
 uniform sampler2D godrayParts;
 uniform sampler2D ssaoScene;
+uniform sampler2D depthTexture;
 
 uniform float gammaLevel;
 uniform float brightnessLevel;
@@ -27,6 +28,9 @@ uniform float minlight = 0.0;
 uniform float maxlight = 1;
 uniform float minsat = 0;
 uniform float maxsat = 1;
+
+uniform float zNear;
+uniform float zFar;
 
 
 in vec2 invFrameSize;
@@ -52,6 +56,12 @@ layout(location = 0) out vec4 outColor;
 #include noise3d.ash
 
 float SmoothStep(float x) { return x * x * (3.0f - 2.0f * x); }
+
+float linearDepth(float depth)
+{
+    float ndcZ = depth * 2.0 - 1.0;
+    return (2.0 * zNear * zFar) / (zFar + zNear - ndcZ * (zFar - zNear));
+}
 
 vec4 ColorGrade(vec4 color) {
 	// I don't know why, but this seems to make the scene look a lot better
@@ -132,10 +142,13 @@ void main(void)
 	if (sm_bloomOverride < 0.5) {
 		vec4 bloomCol = texture(bloomParts, texCoord);
 		float glowLevel = texture(glowParts, texCoord).r;
+		float depth = texture(depthTexture, texCoord).r;
+
+		float centerDepth = texture(depthTexture, vec2(0.5, 0.5)).r;
 
 		float ambLevel = ambientBloomLevel / 2.0;
 
-		color.rgb = (color.rgb + bloomCol.rgb * (ambLevel * 1.5)) / (1 + ambLevel);
+		color.rgb = (color.rgb + bloomCol.rgb * (0.5 + ambLevel / 2.0)) / (1 + ambLevel);
 
 		bloomSub = glowLevel * (bloomCol.r + bloomCol.b + bloomCol.g);
 	}

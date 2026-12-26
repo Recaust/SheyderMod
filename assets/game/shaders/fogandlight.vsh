@@ -15,8 +15,6 @@ out float blockBrightness;
 out float glowLevel;
 out vec3 blockLight;
 
-uniform float flatFogDensity;
-uniform float flatFogStart;
 uniform float viewDistance;
 uniform float viewDistanceLod0;
 uniform float glitchStrengthFL;
@@ -28,7 +26,7 @@ uniform vec3 pointLightColors[DYNLIGHTS];
 uniform int pointLightQuantity;
 #endif
 
-#include fogspheres.ash
+#include fog.vsh
 
 
 vec4 applyLightWithoutPointLight(vec4 sunColor, vec4 blockColor, float bGlow) {
@@ -172,36 +170,4 @@ vec4 applyLight(vec3 ambientColor, vec4 lightColor, int renderFlags, vec4 worldP
 	
 	return vec4(rgba, 1);
 #endif
-}
-
-
-
-float getFogLevel(vec4 worldPos, float fogMin, float fogDensity) {
-	float depth = length(worldPos.xyz);
-	float clampedDepth = min(250, depth);
-	float heightDiff = worldPos.y - flatFogStart;
-	float extraDistanceFog = max(-flatFogDensity * clampedDepth * (flatFogStart) / 60, 0); // div 60 was 160 before, at 160 thick flat fog looks broken when looking at trees
-	float distanceFog = 1 - 1 / exp(clampedDepth * fogDensity + extraDistanceFog);
-	
-	float flatFog = 1 - 1 / exp(heightDiff * flatFogDensity); 
-	
-	float val = max(flatFog, distanceFog);
-	float nearnessToPlayer = clamp((8-depth)/8, 0.0, 0.9);
-	val = max(min(0.04, val), val - nearnessToPlayer);
-	
-	// Needs to be added after so that underwater fog still gets applied. 
-	val += fogMin; 
-		
-	return clamp(val, 0.0, 1.0);
-}
-
-
-
-vec4 applyFog(vec4 worldPos, vec4 rgbaPixel, vec4 rgbaFog, float fogMin, float fogDensity) {
-	float amount = getFogLevel(worldPos, fogMin, fogDensity);
-	vec4 outcolor = vec4(mix(rgbaPixel.rgb, rgbaFog.rgb, amount), rgbaPixel.a * rgbaFog.a);
-	
-	outcolor = applySpheresFog(outcolor, amount, worldPos.xyz);
-	
-	return outcolor;
 }

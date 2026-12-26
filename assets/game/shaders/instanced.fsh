@@ -14,7 +14,6 @@ in float glowLevel;
 flat in int renderFlags;
 in vec3 normal;
 in vec4 worldPos;
-in float normalShadeIntensity;
 
 layout(location = 0) out vec4 outColor;
 layout(location = 1) out vec4 outGlow;
@@ -42,11 +41,12 @@ void main () {
   outColor = texture(tex, uv) * color;
   if (outColor.a < alphaTest) discard;
 
-  // SheyderMod: applyFogAndShadowWithNormal(outColor, fogAmount, normal, 1, 0.45, worldPos) split open -- the same
+  // SheyderMod: applyFogAndShadowWithNormal(outColor, fogAmount, normal, normalShadeIntensity, 0.45, worldPos) split open -- the same
   // shadow and normal shade, with their parts at hand for Shadow Color (the deferred relight's tint, on the lit
   // albedo before the shadow darkens it) and Overexposure (ox_prepare; ox_apply runs inside the fog helper).
+  float normalShadeIntensity = isUnshadedNormal(renderFlags) ? 0.0 : 1.0;
   float b  = getBrightnessFromShadowMap();   // stashes sm_sunShadowBright (block light not folded in)
-  float nb = getBrightnessFromNormal(normal, 1, 0.45);
+  float nb = getBrightnessFromNormal(normal, normalShadeIntensity, 0.45);
   float lightMean = dot(color.rgb, vec3(1.0 / 3.0));   // the vertex light's brightness
 #if SHADOWQUALITY > 0
   float scW = sc_apply(outColor.rgb, sm_sunShadowBright, nb, lightMean, blockBrightness);

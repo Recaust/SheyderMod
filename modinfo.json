@@ -7,10 +7,10 @@
         "Shey"
     ],
     "description": "Simple Shader Mod",
-    "version": "2.1.1",
+    "version": "2.1.2",
     "side": "Client",
     "requiredOnClient": false,
     "dependencies": {
-        "game": "1.22.0"
+        "game": "1.23.0-pre.5"
     }
 }

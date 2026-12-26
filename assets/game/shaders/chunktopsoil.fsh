@@ -185,7 +185,8 @@ void main()
 	ox_prepare(normal, 0.0);
 	#endif
 
-	outColor = applyFogAndShadowWithNormal(outColor, clamp(fogAmount - 50*murkiness, 0, 1), normal, 1, intensity, worldPos.xyz);
+	float normalShadeIntensity = isUnshadedNormal(renderFlags) ? 0.0 : 1.0;
+	outColor = applyFogAndShadowWithNormal(outColor, clamp(fogAmount - 50*murkiness, 0, 1), normal, normalShadeIntensity, intensity, worldPos.xyz);
 	outColor.rgb = applyUnderwaterEffects(outColor.rgb, murkiness);
 
 	// SheyderMod: bloom mask accumulator (Specular glint -> outGlow.b)
